@@ -150,6 +150,56 @@
       background: #fff;
       border-radius: .65rem;
     }
+    .photo-trigger {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: .65rem;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .photo-trigger::after {
+      content: '+';
+      position: absolute;
+      right: .24rem;
+      bottom: .24rem;
+      display: grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: #000b;
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .photo-trigger:focus-visible, #menu-photo button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    #menu-photo {
+      width: min(24rem, calc(100% - 2rem));
+      padding: .9rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #171717;
+      color: var(--text);
+    }
+    #menu-photo::backdrop { background: #000c; }
+    #menu-photo form { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: .65rem; }
+    #menu-photo h2 { margin: 0; }
+    #menu-photo button {
+      min-height: 2.75rem;
+      padding: .5rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: var(--surface-raised);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    #menu-photo img { display: block; width: 100%; max-height: 62vh; aspect-ratio: 1; object-fit: contain; border-radius: .55rem; background: #fff; }
   </style>
   <link rel="stylesheet" href="../arena/whatsapp.css">
 </head>
@@ -347,6 +397,13 @@
       <article class="with-photo"><div><h3>Narguilé – rosh</h3><strong>R$ 15,00</strong></div><img src="../imagens/outros/rosh.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
   </main>
+  <dialog id="menu-photo" aria-labelledby="menu-photo-title">
+    <form method="dialog">
+      <h2 id="menu-photo-title"></h2>
+      <button autofocus>Fechar</button>
+    </form>
+    <img alt="">
+  </dialog>
   <script>
     const nav = document.querySelector('nav');
     const rail = nav.querySelector('ul');
@@ -452,6 +509,30 @@
         const top = window.scrollY + menu.getBoundingClientRect().top - nav.offsetHeight;
         if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
       }
+    }
+
+    const photoDialog = document.getElementById('menu-photo');
+    if (typeof photoDialog.showModal === 'function') {
+      const photoTitle = photoDialog.querySelector('h2');
+      const largePhoto = photoDialog.querySelector('img');
+      for (const thumbnail of menu.querySelectorAll('article img')) {
+        const name = thumbnail.closest('article').querySelector('h3').textContent;
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'photo-trigger';
+        trigger.setAttribute('aria-label', 'Ampliar foto de ' + name);
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        thumbnail.before(trigger);
+        trigger.append(thumbnail);
+        trigger.addEventListener('click', () => {
+          photoTitle.textContent = name;
+          largePhoto.src = thumbnail.currentSrc || thumbnail.src;
+          photoDialog.showModal();
+        });
+      }
+      photoDialog.addEventListener('click', event => {
+        if (event.target === photoDialog) photoDialog.close();
+      });
     }
 
     form.hidden = false;
