@@ -18,7 +18,22 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-padding-top: 5rem; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: var(--menu-offset, 5rem); }
+    .menu-search { display: flex; gap: .5rem; padding: .7rem .75rem 0; }
+    .menu-search input, .menu-search button {
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: var(--surface-raised);
+      color: var(--text);
+      font: inherit;
+      padding: .65rem .75rem;
+    }
+    .menu-search input { flex: 1; min-width: 0; font-size: 1rem; }
+    .menu-search input::placeholder { color: var(--muted); }
+    .menu-search button { cursor: pointer; }
+    .menu-search :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .search-status { color: var(--muted); margin: 0 0 .9rem; }
     body {
       margin: 0;
       color: var(--text);
@@ -145,6 +160,10 @@
     <a class="arena-link" href="../arena/">Conheça a Arena RK</a>
   </header>
   <nav aria-label="Categorias">
+    <form class="menu-search" role="search" aria-label="Buscar no cardápio" hidden>
+      <input id="menu-query" type="search" aria-label="Buscar por nome, categoria ou descrição" placeholder="Buscar no cardápio" autocomplete="off" aria-controls="menu-list">
+      <button type="button" id="clear-search" hidden>Limpar</button>
+    </form>
     <ul>
       <li><a href="#lanches"><span class="category-icon" aria-hidden="true">🍔</span>Lanches</a></li>
       <li><a href="#porcoes"><span class="category-icon" aria-hidden="true">🍟</span>Porções</a></li>
@@ -160,7 +179,8 @@
       <li><a href="#outros"><span class="category-icon" aria-hidden="true">💨</span>Tabacaria</a></li>
     </ul>
   </nav>
-  <main>
+  <main id="menu-list">
+    <p class="search-status" role="status" aria-live="polite"></p>
     <section id="lanches">
       <h2><span class="category-icon" aria-hidden="true">🍔</span>Lanches</h2>
       <article class="with-photo"><div><h3>Lancinho</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato e maionese verde.</p><strong>R$ 30,00</strong></div><img src="../imagens/lanches/lancinho.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
@@ -330,30 +350,56 @@
   <script>
     const nav = document.querySelector('nav');
     const rail = nav.querySelector('ul');
-    const categories = Array.from(nav.querySelectorAll('a'), link => ({
+    const form = nav.querySelector('form');
+    const input = form.querySelector('input');
+    const clear = form.querySelector('button');
+    const menu = document.querySelector('main');
+    const status = menu.querySelector('[role="status"]');
+    const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '')
+      .toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const categories = Array.from(rail.querySelectorAll('a'), link => ({
       link,
-      section: document.getElementById(link.hash.slice(1)),
+      hash: link.hash,
+      label: link.textContent,
+      sections: [],
     }));
+    const byHash = new Map(categories.map(category => [category.hash, category]));
+    let group;
+    const sections = Array.from(menu.querySelectorAll('section'), section => {
+      group = byHash.get('#' + section.id) || group;
+      const heading = section.querySelector('h2').textContent;
+      const items = Array.from(section.querySelectorAll('article'), item => ({
+        item,
+        keywords: normalize([group.label, heading, ...Array.from(item.querySelectorAll('h3, p, strong'), field => field.textContent)].join(' ')),
+      }));
+      group.sections.push(section);
+      return { section, group, items };
+    });
+
     let activeLink;
     let framePending = false;
+    let visibleSections = sections;
+    let searching = false;
 
     function markCategory() {
       framePending = false;
-      const cutoff = Math.max(nav.getBoundingClientRect().bottom + 8, 80);
-      let current = categories[0];
-      for (const category of categories) {
-        if (category.section.getBoundingClientRect().top > cutoff) break;
-        current = category;
+      const cutoff = nav.getBoundingClientRect().bottom + 8;
+      let current = visibleSections[0];
+      for (const entry of visibleSections) {
+        if (entry.section.getBoundingClientRect().top > cutoff) break;
+        current = entry;
       }
 
       const { scrollHeight, clientHeight } = document.documentElement;
       if (scrollHeight > clientHeight && window.scrollY + clientHeight >= scrollHeight - 2) {
-        current = categories[categories.length - 1];
+        current = visibleSections[visibleSections.length - 1];
       }
 
-      if (activeLink === current.link) return;
+      const nextLink = current?.group.link;
+      if (activeLink === nextLink) return;
       activeLink?.removeAttribute('aria-current');
-      activeLink = current.link;
+      activeLink = nextLink;
+      if (!activeLink) return;
       activeLink.setAttribute('aria-current', 'location');
 
       const tab = activeLink.getBoundingClientRect();
@@ -369,10 +415,59 @@
       requestAnimationFrame(markCategory);
     }
 
+    function updateNavOffset() {
+      document.documentElement.style.setProperty('--menu-offset', nav.offsetHeight + 6 + 'px');
+      scheduleCategoryUpdate();
+    }
+
+    function filterMenu() {
+      const words = normalize(input.value).split(' ').filter(Boolean);
+      searching = words.length > 0;
+      let count = 0;
+      visibleSections = sections.filter(({ section, items }) => {
+        let visible = false;
+        for (const { item, keywords } of items) {
+          const matches = words.every(word => keywords.includes(word));
+          item.hidden = !matches;
+          if (matches) {
+            visible = true;
+            count += 1;
+          }
+        }
+        section.hidden = !visible;
+        return visible;
+      });
+      for (const category of categories) {
+        const first = category.sections.find(section => !section.hidden);
+        category.link.parentElement.hidden = !first;
+        category.link.setAttribute('href', first ? '#' + first.id : category.hash);
+      }
+      rail.hidden = visibleSections.length === 0;
+      clear.hidden = input.value.length === 0;
+      status.textContent = !searching ? '' : count === 0 ? 'Nenhum item encontrado.' :
+        count === 1 ? '1 item encontrado' : count + ' itens encontrados';
+
+      updateNavOffset();
+      if (searching) {
+        const top = window.scrollY + menu.getBoundingClientRect().top - nav.offsetHeight;
+        if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+      }
+    }
+
+    form.hidden = false;
+    form.addEventListener('submit', event => event.preventDefault());
+    input.addEventListener('input', filterMenu);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      filterMenu();
+      input.focus();
+    });
     addEventListener('scroll', scheduleCategoryUpdate, { passive: true });
-    addEventListener('resize', scheduleCategoryUpdate);
+    addEventListener('resize', updateNavOffset);
     addEventListener('hashchange', scheduleCategoryUpdate);
-    addEventListener('load', scheduleCategoryUpdate);
+    addEventListener('load', updateNavOffset);
+    if ('ResizeObserver' in window) new ResizeObserver(updateNavOffset).observe(nav);
+    filterMenu();
     markCategory();
   </script>
   <a class="whatsapp-float" href="https://wa.me/message/YLUL3SLSPCZ5C1" aria-label="Falar com a Arena RK pelo WhatsApp">
