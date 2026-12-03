@@ -200,6 +200,16 @@
       cursor: pointer;
     }
     #menu-photo img { display: block; width: 100%; max-height: 62vh; aspect-ratio: 1; object-fit: contain; border-radius: .55rem; background: #fff; }
+    .sold-out-label {
+      display: inline-block;
+      margin-top: .45rem;
+      padding: .2rem .55rem;
+      border-radius: .45rem;
+      background: #51262a;
+      color: #ffe1e4;
+      font-size: .875rem;
+      font-weight: 750;
+    }
   </style>
   <link rel="stylesheet" href="../arena/whatsapp.css">
 </head>
@@ -229,184 +239,184 @@
       <li><a href="#outros"><span class="category-icon" aria-hidden="true">💨</span>Tabacaria</a></li>
     </ul>
   </nav>
-  <main id="menu-list">
+  <main id="menu-list" data-stock-endpoint="">
     <p class="search-status" role="status" aria-live="polite"></p>
     <section id="lanches">
       <h2><span class="category-icon" aria-hidden="true">🍔</span>Lanches</h2>
-      <article class="with-photo"><div><h3>Lancinho</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato e maionese verde.</p><strong>R$ 30,00</strong></div><img src="../imagens/lanches/lancinho.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Melhor Eu Ir</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato, alface, tomate e maionese verde.</p><strong>R$ 35,00</strong></div><img src="../imagens/lanches/melhor-eu-ir.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Pé na Areia</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato, rúcula, tomate e geleia de goiaba.</p><strong>R$ 37,00</strong></div><img src="../imagens/lanches/pe-na-areia.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Amor a Três</h3><p>Pão brioche, 3 smash artesanais de 70 g, queijo prato, cebola, picles e molho Billy Jack.</p><strong>R$ 40,00</strong></div><img src="../imagens/lanches/amor-a-tres.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Gamei</h3><p>Pão brioche, 2 smash artesanais de 70 g, cheddar, cebola caramelizada e bacon.</p><strong>R$ 40,00</strong></div><img src="../imagens/lanches/gamei.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article><div><h3>Combo</h3><p>Acrescente batata frita e refrigerante.</p><strong>+ R$ 15,00</strong></div></article>
+      <article data-item-id="lanches--lancinho" class="with-photo"><div><h3>Lancinho</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato e maionese verde.</p><strong>R$ 30,00</strong></div><img src="../imagens/lanches/lancinho.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="lanches--melhor-eu-ir" class="with-photo"><div><h3>Melhor Eu Ir</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato, alface, tomate e maionese verde.</p><strong>R$ 35,00</strong></div><img src="../imagens/lanches/melhor-eu-ir.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="lanches--pe-na-areia" class="with-photo"><div><h3>Pé na Areia</h3><p>Pão brioche, hambúrguer artesanal de 160 g, queijo prato, rúcula, tomate e geleia de goiaba.</p><strong>R$ 37,00</strong></div><img src="../imagens/lanches/pe-na-areia.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="lanches--amor-a-tres" class="with-photo"><div><h3>Amor a Três</h3><p>Pão brioche, 3 smash artesanais de 70 g, queijo prato, cebola, picles e molho Billy Jack.</p><strong>R$ 40,00</strong></div><img src="../imagens/lanches/amor-a-tres.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="lanches--gamei" class="with-photo"><div><h3>Gamei</h3><p>Pão brioche, 2 smash artesanais de 70 g, cheddar, cebola caramelizada e bacon.</p><strong>R$ 40,00</strong></div><img src="../imagens/lanches/gamei.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="lanches--combo"><div><h3>Combo</h3><p>Acrescente batata frita e refrigerante.</p><strong>+ R$ 15,00</strong></div></article>
     </section>
     <section id="porcoes">
       <h2><span class="category-icon" aria-hidden="true">🍟</span>Porções tradicionais</h2>
-      <article><div><h3>Batata frita</h3><p>500 g de batata frita, acompanhada de molho de maionese da casa.</p><strong>R$ 35,00</strong></div></article>
-      <article class="with-photo"><div><h3>Batata com cheddar e bacon</h3><p>500 g de batata frita com cheddar e bacon.</p><strong>R$ 45,00</strong></div><img src="../imagens/porcoes/batata-com-cheddar-e-bacon.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article><div><h3>Iscas de frango</h3><p>500 g, acompanhadas de maionese verde da casa.</p><strong>R$ 45,00</strong></div></article>
-      <article class="with-photo"><div><h3>Iscas de peixe</h3><p>350 g</p><strong>R$ 60,00</strong></div><img src="../imagens/porcoes/iscas-de-peixe.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article><div><h3>Contrafilé</h3><p>400 g, acompanhado de pão.</p><strong>R$ 69,00</strong></div></article>
-      <article><div><h3>Calabresa</h3><p>300 g</p><strong>R$ 44,00</strong></div></article>
+      <article data-item-id="porcoes--batata-frita"><div><h3>Batata frita</h3><p>500 g de batata frita, acompanhada de molho de maionese da casa.</p><strong>R$ 35,00</strong></div></article>
+      <article data-item-id="porcoes--batata-com-cheddar-e-bacon" class="with-photo"><div><h3>Batata com cheddar e bacon</h3><p>500 g de batata frita com cheddar e bacon.</p><strong>R$ 45,00</strong></div><img src="../imagens/porcoes/batata-com-cheddar-e-bacon.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="porcoes--iscas-de-frango"><div><h3>Iscas de frango</h3><p>500 g, acompanhadas de maionese verde da casa.</p><strong>R$ 45,00</strong></div></article>
+      <article data-item-id="porcoes--iscas-de-peixe" class="with-photo"><div><h3>Iscas de peixe</h3><p>350 g</p><strong>R$ 60,00</strong></div><img src="../imagens/porcoes/iscas-de-peixe.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="porcoes--contrafile"><div><h3>Contrafilé</h3><p>400 g, acompanhado de pão.</p><strong>R$ 69,00</strong></div></article>
+      <article data-item-id="porcoes--calabresa"><div><h3>Calabresa</h3><p>300 g</p><strong>R$ 44,00</strong></div></article>
     </section>
     <section id="porcoes-mistas">
       <h2><span class="category-icon" aria-hidden="true">🍗</span>Porções mistas</h2>
-      <article class="with-photo"><div><h3>Contrafilé com fritas</h3><p>400 g de contrafilé e 350 g de batata frita.</p><strong>R$ 89,00</strong></div><img src="../imagens/porcoes/contrafile-com-fritas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article><div><h3>Calafritas</h3><p>400 g de calabresa e 350 g de batata frita.</p><strong>R$ 60,00</strong></div></article>
-      <article><div><h3>Iscas de frango com fritas</h3><p>400 g de frango e 350 g de batata frita, com maionese verde da casa.</p><strong>R$ 65,00</strong></div></article>
+      <article data-item-id="porcoes-mistas--contrafile-com-fritas" class="with-photo"><div><h3>Contrafilé com fritas</h3><p>400 g de contrafilé e 350 g de batata frita.</p><strong>R$ 89,00</strong></div><img src="../imagens/porcoes/contrafile-com-fritas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="porcoes-mistas--calafritas"><div><h3>Calafritas</h3><p>400 g de calabresa e 350 g de batata frita.</p><strong>R$ 60,00</strong></div></article>
+      <article data-item-id="porcoes-mistas--iscas-de-frango-com-fritas"><div><h3>Iscas de frango com fritas</h3><p>400 g de frango e 350 g de batata frita, com maionese verde da casa.</p><strong>R$ 65,00</strong></div></article>
     </section>
     <section id="petiscos">
       <h2><span class="category-icon" aria-hidden="true">🧆</span>Petiscos</h2>
-      <article><div><h3>Nuggets (10 un.)</h3><strong>R$ 20,00</strong></div></article>
-      <article class="with-photo"><div><h3>Dadinhos de tapioca (15 un.)</h3><strong>R$ 35,00</strong></div><img src="../imagens/porcoes/dadinhos.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="petiscos--nuggets-10-un"><div><h3>Nuggets (10 un.)</h3><strong>R$ 20,00</strong></div></article>
+      <article data-item-id="petiscos--dadinhos-de-tapioca-15-un" class="with-photo"><div><h3>Dadinhos de tapioca (15 un.)</h3><strong>R$ 35,00</strong></div><img src="../imagens/porcoes/dadinhos.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="salgadinhos">
       <h2><span class="category-icon" aria-hidden="true">🥟</span>Salgadinhos fritos</h2>
-      <article class="with-photo"><div><h3>P – 12 unidades</h3><p>Coxinhas, bolinhos de queijo e kibes. Misture os sabores como preferir.</p><strong>R$ 15,00</strong></div><img src="../imagens/salgadinhos/salgadinhos-p.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>M – 18 unidades</h3><p>Coxinhas, bolinhos de queijo e kibes.</p><strong>R$ 22,00</strong></div><img src="../imagens/salgadinhos/salgadinhos-m.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>G – 30 unidades</h3><p>Coxinhas, bolinhos de queijo e kibes.</p><strong>R$ 33,00</strong></div><img src="../imagens/salgadinhos/salgadinhos-g.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="salgadinhos--p-12-unidades" class="with-photo"><div><h3>P – 12 unidades</h3><p>Coxinhas, bolinhos de queijo e kibes. Misture os sabores como preferir.</p><strong>R$ 15,00</strong></div><img src="../imagens/salgadinhos/salgadinhos-p.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="salgadinhos--m-18-unidades" class="with-photo"><div><h3>M – 18 unidades</h3><p>Coxinhas, bolinhos de queijo e kibes.</p><strong>R$ 22,00</strong></div><img src="../imagens/salgadinhos/salgadinhos-m.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="salgadinhos--g-30-unidades" class="with-photo"><div><h3>G – 30 unidades</h3><p>Coxinhas, bolinhos de queijo e kibes.</p><strong>R$ 33,00</strong></div><img src="../imagens/salgadinhos/salgadinhos-g.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="sobremesas">
       <h2><span class="category-icon" aria-hidden="true">🍩</span>Sobremesas</h2>
-      <article class="with-photo"><div><h3>Mini churros P – 12 unidades</h3><p>Recheados com doce de leite, açúcar e canela.</p><strong>R$ 18,00</strong></div><img src="../imagens/sobremesas/mini-churros-p.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Mini churros M – 18 unidades</h3><strong>R$ 25,00</strong></div><img src="../imagens/sobremesas/mini-churros-m.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Mini churros G – 30 unidades</h3><strong>R$ 35,00</strong></div><img src="../imagens/sobremesas/mini-churros-g.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sobremesas--mini-churros-p-12-unidades" class="with-photo"><div><h3>Mini churros P – 12 unidades</h3><p>Recheados com doce de leite, açúcar e canela.</p><strong>R$ 18,00</strong></div><img src="../imagens/sobremesas/mini-churros-p.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sobremesas--mini-churros-m-18-unidades" class="with-photo"><div><h3>Mini churros M – 18 unidades</h3><strong>R$ 25,00</strong></div><img src="../imagens/sobremesas/mini-churros-m.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sobremesas--mini-churros-g-30-unidades" class="with-photo"><div><h3>Mini churros G – 30 unidades</h3><strong>R$ 35,00</strong></div><img src="../imagens/sobremesas/mini-churros-g.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="adicionais">
       <h2><span class="category-icon" aria-hidden="true">➕</span>Adicionais</h2>
-      <article class="with-photo"><div><h3>Cheddar</h3><strong>R$ 5,00</strong></div><img src="../imagens/adicionais/cheddar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Bacon</h3><strong>R$ 5,00</strong></div><img src="../imagens/adicionais/bacon.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="adicionais--cheddar" class="with-photo"><div><h3>Cheddar</h3><strong>R$ 5,00</strong></div><img src="../imagens/adicionais/cheddar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="adicionais--bacon" class="with-photo"><div><h3>Bacon</h3><strong>R$ 5,00</strong></div><img src="../imagens/adicionais/bacon.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="sucos-e-acai">
       <h2><span class="category-icon" aria-hidden="true">🥤</span>Sucos e açaí</h2>
-      <article class="with-photo"><div><h3>Suco natural</h3><strong>R$ 15,00</strong></div><img src="../imagens/sucos-e-acai/suco-natural.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Açaí tradicional</h3><strong>R$ 18,00</strong></div><img src="../imagens/sucos-e-acai/acai-tradicional.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Açaí com frutas</h3><strong>R$ 21,00</strong></div><img src="../imagens/sucos-e-acai/acai-com-frutas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Açaí batido</h3><strong>R$ 21,00</strong></div><img src="../imagens/sucos-e-acai/acai-batido.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Água de coco</h3><strong>R$ 8,00</strong></div><img src="../imagens/sucos-e-acai/agua-de-coco.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sucos-e-acai--suco-natural" class="with-photo"><div><h3>Suco natural</h3><strong>R$ 15,00</strong></div><img src="../imagens/sucos-e-acai/suco-natural.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sucos-e-acai--acai-tradicional" class="with-photo"><div><h3>Açaí tradicional</h3><strong>R$ 18,00</strong></div><img src="../imagens/sucos-e-acai/acai-tradicional.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sucos-e-acai--acai-com-frutas" class="with-photo"><div><h3>Açaí com frutas</h3><strong>R$ 21,00</strong></div><img src="../imagens/sucos-e-acai/acai-com-frutas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sucos-e-acai--acai-batido" class="with-photo"><div><h3>Açaí batido</h3><strong>R$ 21,00</strong></div><img src="../imagens/sucos-e-acai/acai-batido.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="sucos-e-acai--agua-de-coco" class="with-photo"><div><h3>Água de coco</h3><strong>R$ 8,00</strong></div><img src="../imagens/sucos-e-acai/agua-de-coco.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="refrigerantes">
       <h2><span class="category-icon" aria-hidden="true">🧃</span>Refrigerantes e águas</h2>
-      <article class="with-photo"><div><h3>Água tônica 350 ml</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/agua-tonica.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Itubaína (lata)</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/itubaina.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Itubaína Zero (lata)</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/itubaina-zero.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Coca-Cola</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/coca-cola.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Coca-Cola Zero</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/coca-cola-zero.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Guaraná</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/guarana.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Fanta</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/fanta.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Sprite</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/sprite.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Suco (lata)</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/suco-lata.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Schweppes</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/schweppes.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Powerade</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/powerade.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Gatorade</h3><strong>R$ 10,00</strong></div><img src="../imagens/refrigerantes/gatorade.webp?v=2" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Água sem gás</h3><strong>R$ 4,00</strong></div><img src="../imagens/refrigerantes/agua-sem-gas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Água com gás</h3><strong>R$ 5,00</strong></div><img src="../imagens/refrigerantes/agua-com-gas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Água 1,5 L</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/agua-15l.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Refrigerante 2 L</h3><p>Coca-Cola ou Guaraná Antarctica.</p><strong>R$ 18,00</strong></div><img src="../imagens/refrigerantes/refrigerante-2l.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--agua-tonica-350-ml" class="with-photo"><div><h3>Água tônica 350 ml</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/agua-tonica.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--itubaina-lata" class="with-photo"><div><h3>Itubaína (lata)</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/itubaina.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--itubaina-zero-lata" class="with-photo"><div><h3>Itubaína Zero (lata)</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/itubaina-zero.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--coca-cola" class="with-photo"><div><h3>Coca-Cola</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/coca-cola.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--coca-cola-zero" class="with-photo"><div><h3>Coca-Cola Zero</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/coca-cola-zero.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--guarana" class="with-photo"><div><h3>Guaraná</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/guarana.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--fanta" class="with-photo"><div><h3>Fanta</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/fanta.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--sprite" class="with-photo"><div><h3>Sprite</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/sprite.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--suco-lata" class="with-photo"><div><h3>Suco (lata)</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/suco-lata.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--schweppes" class="with-photo"><div><h3>Schweppes</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/schweppes.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--powerade" class="with-photo"><div><h3>Powerade</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/powerade.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--gatorade" class="with-photo"><div><h3>Gatorade</h3><strong>R$ 10,00</strong></div><img src="../imagens/refrigerantes/gatorade.webp?v=2" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--agua-sem-gas" class="with-photo"><div><h3>Água sem gás</h3><strong>R$ 4,00</strong></div><img src="../imagens/refrigerantes/agua-sem-gas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--agua-com-gas" class="with-photo"><div><h3>Água com gás</h3><strong>R$ 5,00</strong></div><img src="../imagens/refrigerantes/agua-com-gas.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--agua-1-5-l" class="with-photo"><div><h3>Água 1,5 L</h3><strong>R$ 8,00</strong></div><img src="../imagens/refrigerantes/agua-15l.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
+      <article data-item-id="refrigerantes--refrigerante-2-l" class="with-photo"><div><h3>Refrigerante 2 L</h3><p>Coca-Cola ou Guaraná Antarctica.</p><strong>R$ 18,00</strong></div><img src="../imagens/refrigerantes/refrigerante-2l.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
     </section>
     <section id="cervejas">
       <h2><span class="category-icon" aria-hidden="true">🍺</span>Cervejas 600 ml</h2>
-      <article class="with-photo"><div><h3>Heineken</h3><strong>R$ 20,00</strong></div><img src="../imagens/cervejas/heineken.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Eisenbahn</h3><strong>R$ 16,00</strong></div><img src="../imagens/cervejas/eisenbahn-600ml.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Amstel</h3><strong>R$ 16,00</strong></div><img src="../imagens/cervejas/amstel-600ml.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Original</h3><strong>R$ 18,00</strong></div><img src="../imagens/cervejas/original.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Petra</h3><strong>R$ 16,00</strong></div><img src="../imagens/cervejas/petra-600ml.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
+      <article data-item-id="cervejas--heineken" class="with-photo"><div><h3>Heineken</h3><strong>R$ 20,00</strong></div><img src="../imagens/cervejas/heineken.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="cervejas--eisenbahn" class="with-photo"><div><h3>Eisenbahn</h3><strong>R$ 16,00</strong></div><img src="../imagens/cervejas/eisenbahn-600ml.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="cervejas--amstel" class="with-photo"><div><h3>Amstel</h3><strong>R$ 16,00</strong></div><img src="../imagens/cervejas/amstel-600ml.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="cervejas--original" class="with-photo"><div><h3>Original</h3><strong>R$ 18,00</strong></div><img src="../imagens/cervejas/original.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="cervejas--petra" class="with-photo"><div><h3>Petra</h3><strong>R$ 16,00</strong></div><img src="../imagens/cervejas/petra-600ml.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
     </section>
     <section id="long-neck">
       <h2><span class="category-icon" aria-hidden="true">🍺</span>Long neck</h2>
-      <article class="with-photo"><div><h3>Heineken</h3><strong>R$ 14,00</strong></div><img src="../imagens/cervejas/heineken-long-neck.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Heineken Zero</h3><strong>R$ 13,00</strong></div><img src="../imagens/cervejas/heineken-zero.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Corona</h3><strong>R$ 13,00</strong></div><img src="../imagens/cervejas/corona.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Heineken Ultimate (sem glúten)</h3><strong>R$ 14,00</strong></div><img src="../imagens/cervejas/heineken-ultimate.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Praya Lager (sem glúten)</h3><strong>R$ 12,00</strong></div><img src="../imagens/cervejas/praya-lager.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="long-neck--heineken" class="with-photo"><div><h3>Heineken</h3><strong>R$ 14,00</strong></div><img src="../imagens/cervejas/heineken-long-neck.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="long-neck--heineken-zero" class="with-photo"><div><h3>Heineken Zero</h3><strong>R$ 13,00</strong></div><img src="../imagens/cervejas/heineken-zero.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="long-neck--corona" class="with-photo"><div><h3>Corona</h3><strong>R$ 13,00</strong></div><img src="../imagens/cervejas/corona.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="long-neck--heineken-ultimate-sem-gluten" class="with-photo"><div><h3>Heineken Ultimate (sem glúten)</h3><strong>R$ 14,00</strong></div><img src="../imagens/cervejas/heineken-ultimate.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="long-neck--praya-lager-sem-gluten" class="with-photo"><div><h3>Praya Lager (sem glúten)</h3><strong>R$ 12,00</strong></div><img src="../imagens/cervejas/praya-lager.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="baldes">
       <h2><span class="category-icon" aria-hidden="true">🧊</span>Baldes 600 ml</h2>
-      <article class="with-photo"><div><h3>Heineken (4 un.)</h3><strong>R$ 72,00</strong></div><img src="../imagens/baldes/balde-heineken.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Eisenbahn (4 un.)</h3><strong>R$ 56,00</strong></div><img src="../imagens/baldes/balde-eisenbahn.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Amstel (4 un.)</h3><strong>R$ 56,00</strong></div><img src="../imagens/baldes/balde-amstel.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Original (4 un.)</h3><strong>R$ 62,00</strong></div><img src="../imagens/baldes/balde-original.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="baldes--heineken-4-un" class="with-photo"><div><h3>Heineken (4 un.)</h3><strong>R$ 72,00</strong></div><img src="../imagens/baldes/balde-heineken.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="baldes--eisenbahn-4-un" class="with-photo"><div><h3>Eisenbahn (4 un.)</h3><strong>R$ 56,00</strong></div><img src="../imagens/baldes/balde-eisenbahn.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="baldes--amstel-4-un" class="with-photo"><div><h3>Amstel (4 un.)</h3><strong>R$ 56,00</strong></div><img src="../imagens/baldes/balde-amstel.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="baldes--original-4-un" class="with-photo"><div><h3>Original (4 un.)</h3><strong>R$ 62,00</strong></div><img src="../imagens/baldes/balde-original.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="baldes-long-neck">
       <h2><span class="category-icon" aria-hidden="true">🧊</span>Baldes long neck</h2>
-      <article class="with-photo"><div><h3>Heineken (6 un.)</h3><strong>R$ 72,00</strong></div><img src="../imagens/baldes/balde-heineken-long-neck.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Praya Lager (6 un.)</h3><strong>R$ 60,00</strong></div><img src="../imagens/baldes/balde-praya.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="baldes-long-neck--heineken-6-un" class="with-photo"><div><h3>Heineken (6 un.)</h3><strong>R$ 72,00</strong></div><img src="../imagens/baldes/balde-heineken-long-neck.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="baldes-long-neck--praya-lager-6-un" class="with-photo"><div><h3>Praya Lager (6 un.)</h3><strong>R$ 60,00</strong></div><img src="../imagens/baldes/balde-praya.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="drinks">
       <h2><span class="category-icon" aria-hidden="true">🍹</span>Drinks</h2>
-      <article class="with-photo"><div><h3>Caipirinha</h3><p>Limão, morango, abacaxi, maracujá ou kiwi.</p><strong>R$ 25,00</strong></div><img src="../imagens/drinks/caipirinha.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Kariri com mel (500 ml)</h3><strong>R$ 25,00</strong></div><img src="../imagens/drinks/kariri-com-mel.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="drinks--caipirinha" class="with-photo"><div><h3>Caipirinha</h3><p>Limão, morango, abacaxi, maracujá ou kiwi.</p><strong>R$ 25,00</strong></div><img src="../imagens/drinks/caipirinha.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="drinks--kariri-com-mel-500-ml" class="with-photo"><div><h3>Kariri com mel (500 ml)</h3><strong>R$ 25,00</strong></div><img src="../imagens/drinks/kariri-com-mel.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="bebidas-prontas">
       <h2><span class="category-icon" aria-hidden="true">🍷</span>Bebidas prontas</h2>
-      <article class="with-photo"><div><h3>Skol Beats</h3><strong>R$ 13,00</strong></div><img src="../imagens/drinks/skool-beats.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Smirnoff Ice</h3><strong>R$ 13,00</strong></div><img src="../imagens/drinks/smirnoff-ice.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Beats GT (long neck)</h3><strong>R$ 13,00</strong></div><img src="../imagens/drinks/gt-beats.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Taça de vinho</h3><strong>R$ 15,00</strong></div><img src="../imagens/drinks/taca-de-vinho.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Garrafa de vinho suave</h3><strong>R$ 40,00</strong></div><img src="../imagens/drinks/garrafa-vinho-suave.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Xeque Mate</h3><strong>R$ 17,00</strong></div><img src="../imagens/drinks/xeque-mate.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Mascate maracujá</h3><strong>R$ 17,00</strong></div><img src="../imagens/drinks/mascate-maracuja.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Mascate melancia</h3><strong>R$ 17,00</strong></div><img src="../imagens/drinks/mascate-melancia.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Monster</h3><strong>R$ 16,00</strong></div><img src="../imagens/refrigerantes/monster.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Red Bull</h3><strong>R$ 16,00</strong></div><img src="../imagens/refrigerantes/red-bull.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--skol-beats" class="with-photo"><div><h3>Skol Beats</h3><strong>R$ 13,00</strong></div><img src="../imagens/drinks/skool-beats.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--smirnoff-ice" class="with-photo"><div><h3>Smirnoff Ice</h3><strong>R$ 13,00</strong></div><img src="../imagens/drinks/smirnoff-ice.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--beats-gt-long-neck" class="with-photo"><div><h3>Beats GT (long neck)</h3><strong>R$ 13,00</strong></div><img src="../imagens/drinks/gt-beats.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--taca-de-vinho" class="with-photo"><div><h3>Taça de vinho</h3><strong>R$ 15,00</strong></div><img src="../imagens/drinks/taca-de-vinho.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--garrafa-de-vinho-suave" class="with-photo"><div><h3>Garrafa de vinho suave</h3><strong>R$ 40,00</strong></div><img src="../imagens/drinks/garrafa-vinho-suave.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--xeque-mate" class="with-photo"><div><h3>Xeque Mate</h3><strong>R$ 17,00</strong></div><img src="../imagens/drinks/xeque-mate.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--mascate-maracuja" class="with-photo"><div><h3>Mascate maracujá</h3><strong>R$ 17,00</strong></div><img src="../imagens/drinks/mascate-maracuja.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--mascate-melancia" class="with-photo"><div><h3>Mascate melancia</h3><strong>R$ 17,00</strong></div><img src="../imagens/drinks/mascate-melancia.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--monster" class="with-photo"><div><h3>Monster</h3><strong>R$ 16,00</strong></div><img src="../imagens/refrigerantes/monster.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="bebidas-prontas--red-bull" class="with-photo"><div><h3>Red Bull</h3><strong>R$ 16,00</strong></div><img src="../imagens/refrigerantes/red-bull.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="destilados">
       <h2><span class="category-icon" aria-hidden="true">🥃</span>Combo whisky</h2>
-      <article class="with-photo"><div><h3>Jack Daniel’s</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 400,00</strong></div><img src="../imagens/destilados/jack-daniels.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Black Label</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 460,00</strong></div><img src="../imagens/destilados/black-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Red Label</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 300,00</strong></div><img src="../imagens/destilados/red-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Gold Label</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 500,00</strong></div><img src="../imagens/destilados/gold-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="destilados--jack-daniels" class="with-photo"><div><h3>Jack Daniel’s</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 400,00</strong></div><img src="../imagens/destilados/jack-daniels.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="destilados--black-label" class="with-photo"><div><h3>Black Label</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 460,00</strong></div><img src="../imagens/destilados/black-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="destilados--red-label" class="with-photo"><div><h3>Red Label</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 300,00</strong></div><img src="../imagens/destilados/red-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="destilados--gold-label" class="with-photo"><div><h3>Gold Label</h3><p>4 Red Bulls + 4 gelos de coco</p><strong>R$ 500,00</strong></div><img src="../imagens/destilados/gold-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="combo-gin">
       <h2><span class="category-icon" aria-hidden="true">🍸</span>Combo gin</h2>
-      <article class="with-photo"><div><h3>Rocks</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 160,00</strong></div><img src="../imagens/destilados/rocks-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Tanqueray</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 320,00</strong></div><img src="../imagens/destilados/tanqueray.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Beefeater</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 320,00</strong></div><img src="../imagens/destilados/beefeater.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Beefeater Pink</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 350,00</strong></div><img src="../imagens/destilados/beefeater-pink.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Sevilla</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 330,00</strong></div><img src="../imagens/destilados/tanqueray-sevilla.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Tanqueray Bossa Nova</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 350,00</strong></div><img src="../imagens/destilados/bossa-nova-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Gordon’s</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 230,00</strong></div><img src="../imagens/destilados/gordons.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--rocks" class="with-photo"><div><h3>Rocks</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 160,00</strong></div><img src="../imagens/destilados/rocks-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--tanqueray" class="with-photo"><div><h3>Tanqueray</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 320,00</strong></div><img src="../imagens/destilados/tanqueray.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--beefeater" class="with-photo"><div><h3>Beefeater</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 320,00</strong></div><img src="../imagens/destilados/beefeater.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--beefeater-pink" class="with-photo"><div><h3>Beefeater Pink</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 350,00</strong></div><img src="../imagens/destilados/beefeater-pink.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--sevilla" class="with-photo"><div><h3>Sevilla</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 330,00</strong></div><img src="../imagens/destilados/tanqueray-sevilla.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--tanqueray-bossa-nova" class="with-photo"><div><h3>Tanqueray Bossa Nova</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 350,00</strong></div><img src="../imagens/destilados/bossa-nova-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-gin--gordons" class="with-photo"><div><h3>Gordon’s</h3><p>4 energéticos ou 4 tônicas (sem gelo)</p><strong>R$ 230,00</strong></div><img src="../imagens/destilados/gordons.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="combo-vodka">
       <h2><span class="category-icon" aria-hidden="true">🍾</span>Combo vodka</h2>
-      <article class="with-photo"><div><h3>Smirnoff</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 200,00</strong></div><img src="../imagens/destilados/smirnoff.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Absolut</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 290,00</strong></div><img src="../imagens/destilados/absolut.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Cîroc</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 460,00</strong></div><img src="../imagens/destilados/ciroc.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Grey Goose</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 400,00</strong></div><img src="../imagens/destilados/grey-goose.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-vodka--smirnoff" class="with-photo"><div><h3>Smirnoff</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 200,00</strong></div><img src="../imagens/destilados/smirnoff.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-vodka--absolut" class="with-photo"><div><h3>Absolut</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 290,00</strong></div><img src="../imagens/destilados/absolut.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-vodka--ciroc" class="with-photo"><div><h3>Cîroc</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 460,00</strong></div><img src="../imagens/destilados/ciroc.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="combo-vodka--grey-goose" class="with-photo"><div><h3>Grey Goose</h3><p>4 gelos de coco + 4 energéticos ou tônicas</p><strong>R$ 400,00</strong></div><img src="../imagens/destilados/grey-goose.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="whisky-doses">
       <h2><span class="category-icon" aria-hidden="true">🥃</span>Whisky – doses</h2>
-      <article class="with-photo"><div><h3>Jack Daniel’s</h3><p>Gelo de coco + energético</p><strong>R$ 55,00</strong></div><img src="../imagens/destilados/doses/jack-daniels.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Red Label</h3><p>Gelo de coco + energético</p><strong>R$ 40,00</strong></div><img src="../imagens/destilados/doses/red-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Black Label</h3><p>Gelo de coco + energético</p><strong>R$ 65,00</strong></div><img src="../imagens/destilados/doses/black-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="whisky-doses--jack-daniels" class="with-photo"><div><h3>Jack Daniel’s</h3><p>Gelo de coco + energético</p><strong>R$ 55,00</strong></div><img src="../imagens/destilados/doses/jack-daniels.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="whisky-doses--red-label" class="with-photo"><div><h3>Red Label</h3><p>Gelo de coco + energético</p><strong>R$ 40,00</strong></div><img src="../imagens/destilados/doses/red-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="whisky-doses--black-label" class="with-photo"><div><h3>Black Label</h3><p>Gelo de coco + energético</p><strong>R$ 65,00</strong></div><img src="../imagens/destilados/doses/black-label.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="gin-doses">
       <h2><span class="category-icon" aria-hidden="true">🍸</span>Gin – doses</h2>
-      <article class="with-photo"><div><h3>Rocks</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 25,00</strong></div><img src="../imagens/destilados/doses/rocks-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Tanqueray</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/tanqueray.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Beefeater</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/beefeater.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Beefeater Pink</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/beefeater-pink.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Sevilla</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/tanqueray-sevilla.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Tanqueray Bossa Nova</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 55,00</strong></div><img src="../imagens/destilados/doses/bossa-nova-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Gordon’s</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 35,00</strong></div><img src="../imagens/destilados/doses/gordons.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--rocks" class="with-photo"><div><h3>Rocks</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 25,00</strong></div><img src="../imagens/destilados/doses/rocks-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--tanqueray" class="with-photo"><div><h3>Tanqueray</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/tanqueray.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--beefeater" class="with-photo"><div><h3>Beefeater</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/beefeater.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--beefeater-pink" class="with-photo"><div><h3>Beefeater Pink</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/beefeater-pink.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--sevilla" class="with-photo"><div><h3>Sevilla</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 45,00</strong></div><img src="../imagens/destilados/doses/tanqueray-sevilla.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--tanqueray-bossa-nova" class="with-photo"><div><h3>Tanqueray Bossa Nova</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 55,00</strong></div><img src="../imagens/destilados/doses/bossa-nova-gin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="gin-doses--gordons" class="with-photo"><div><h3>Gordon’s</h3><p>Gelo de coco + energético ou tônica</p><strong>R$ 35,00</strong></div><img src="../imagens/destilados/doses/gordons.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="vodka-doses">
       <h2><span class="category-icon" aria-hidden="true">🍸</span>Vodka – doses</h2>
-      <article class="with-photo"><div><h3>Absolut</h3><strong>R$ 40,00</strong></div><img src="../imagens/destilados/doses/absolut.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Smirnoff</h3><strong>R$ 25,00</strong></div><img src="../imagens/destilados/doses/smirnoff.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="vodka-doses--absolut" class="with-photo"><div><h3>Absolut</h3><strong>R$ 40,00</strong></div><img src="../imagens/destilados/doses/absolut.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="vodka-doses--smirnoff" class="with-photo"><div><h3>Smirnoff</h3><strong>R$ 25,00</strong></div><img src="../imagens/destilados/doses/smirnoff.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
     <section id="aperitivos-doses">
       <h2><span class="category-icon" aria-hidden="true">🥃</span>Aperitivos – doses</h2>
-      <article><div><h3>Campari (dose)</h3><strong>R$ 30,00</strong></div></article>
+      <article data-item-id="aperitivos-doses--campari-dose"><div><h3>Campari (dose)</h3><strong>R$ 30,00</strong></div></article>
     </section>
     <section id="garrafas">
       <h2><span class="category-icon" aria-hidden="true">🍾</span>Garrafas</h2>
-      <article class="with-photo"><div><h3>Campari (garrafa)</h3><strong>R$ 95,00</strong></div><img src="../imagens/destilados/campari.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
+      <article data-item-id="garrafas--campari-garrafa" class="with-photo"><div><h3>Campari (garrafa)</h3><strong>R$ 95,00</strong></div><img src="../imagens/destilados/campari.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></article>
     </section>
     <section id="outros">
       <h2><span class="category-icon" aria-hidden="true">💨</span>Tabacaria</h2>
-      <article class="with-photo"><div><h3>Narguilé – aluguel</h3><strong>R$ 35,00</strong></div><img src="../imagens/outros/narguile.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
-      <article class="with-photo"><div><h3>Narguilé – rosh</h3><strong>R$ 15,00</strong></div><img src="../imagens/outros/rosh.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="outros--narguile-aluguel" class="with-photo"><div><h3>Narguilé – aluguel</h3><strong>R$ 35,00</strong></div><img src="../imagens/outros/narguile.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
+      <article data-item-id="outros--narguile-rosh" class="with-photo"><div><h3>Narguilé – rosh</h3><strong>R$ 15,00</strong></div><img src="../imagens/outros/rosh.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></article>
     </section>
   </main>
   <dialog id="menu-photo" aria-labelledby="menu-photo-title">
@@ -545,6 +555,44 @@
       photoDialog.addEventListener('click', event => {
         if (event.target === photoDialog) photoDialog.close();
       });
+    }
+
+    const stockEndpoint = menu.dataset.stockEndpoint;
+    if (stockEndpoint) {
+      const stockItems = new Map(Array.from(menu.querySelectorAll('[data-item-id]'), article => [
+        article.dataset.itemId, { article, label: null },
+      ]));
+      let checkingStock = false;
+
+      async function refreshStock() {
+        if (document.hidden || checkingStock) return;
+        checkingStock = true;
+        try {
+          const response = await fetch(stockEndpoint, { cache: 'no-store', credentials: 'omit' });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (data.ok !== true || !Array.isArray(data.soldOut)) return;
+          const soldOut = new Set(data.soldOut);
+          for (const [id, item] of stockItems) {
+            if (soldOut.has(id) && !item.label) {
+              item.label = document.createElement('span');
+              item.label.className = 'sold-out-label';
+              item.label.textContent = 'Esgotado';
+              item.article.querySelector('strong').after(item.label);
+            }
+            if (item.label) item.label.hidden = !soldOut.has(id);
+          }
+          scheduleCategoryUpdate();
+        } catch {
+          // Keep the last confirmed labels if the connection drops.
+        } finally {
+          checkingStock = false;
+        }
+      }
+
+      refreshStock();
+      document.addEventListener('visibilitychange', refreshStock);
+      setInterval(refreshStock, 60000);
     }
 
     form.hidden = false;
